@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pflegehilfe-mg.de/sitemap.xml

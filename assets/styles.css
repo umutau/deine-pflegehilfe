@@ -83,6 +83,25 @@ h1, h2, h3 { line-height: 1.25; }
 }
 .site-nav .nav-call:hover { background: var(--phone-dark); }
 
+/* language switcher: DE / TR / EN */
+.site-nav .lang-switch {
+  display: inline-flex;
+  gap: 0.15rem;
+  padding: 0.15rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.site-nav .lang-switch a {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.site-nav .lang-switch a[aria-current] { background: var(--accent); color: #fff; }
+.site-nav .lang-switch a[aria-current]:hover { color: #fff; }
+.site-nav a[aria-current="page"] { color: var(--accent-dark); font-weight: 600; }
+
 /* --- Buttons --- */
 .btn {
   display: inline-block;

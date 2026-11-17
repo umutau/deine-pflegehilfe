@@ -7,3 +7,9 @@ RewriteRule ^ https://pflegehilfe-mg.de%{REQUEST_URI} [L,R=301]
 # http -> https
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://pflegehilfe-mg.de%{REQUEST_URI} [L,R=301]
+
+# Sprachordner (seit 2026-11): / -> /de/, alte Adressen -> neue Adressen (301)
+RewriteRule ^$ https://pflegehilfe-mg.de/de/ [L,R=301]
+RewriteRule ^index\.html$ https://pflegehilfe-mg.de/de/ [L,R=301]
+RewriteRule ^(leistungen|ueber-mich|kontakt|impressum|datenschutz)/?$ https://pflegehilfe-mg.de/de/$1/ [L,R=301]
+RewriteRule ^tuerkische-betreuung/?$ https://pflegehilfe-mg.de/tr/ [L,R=301]
