@@ -1,5 +1,10 @@
 RewriteEngine On
 
+# Startseite und alte Adressen zuerst: direkt zum Ziel (1 Hop, auch von www., http und alten Domains)
+RewriteRule ^(index\.html)?$ https://pflegehilfe-mg.de/de/ [L,R=301]
+RewriteRule ^(leistungen|ueber-mich|kontakt|impressum|datenschutz)/?$ https://pflegehilfe-mg.de/de/$1/ [L,R=301]
+RewriteRule ^tuerkische-betreuung/?$ https://pflegehilfe-mg.de/tr/ [L,R=301]
+
 # Alle anderen Hostnamen (www., pflege-nachbarin.de, deine-pflegehilfe.de, ...) -> https://pflegehilfe-mg.de (301)
 RewriteCond %{HTTP_HOST} !^pflegehilfe-mg\.de$ [NC]
 RewriteRule ^ https://pflegehilfe-mg.de%{REQUEST_URI} [L,R=301]
@@ -8,8 +13,19 @@ RewriteRule ^ https://pflegehilfe-mg.de%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://pflegehilfe-mg.de%{REQUEST_URI} [L,R=301]
 
-# Sprachordner (seit 2026-11): / -> /de/, alte Adressen -> neue Adressen (301)
-RewriteRule ^$ https://pflegehilfe-mg.de/de/ [L,R=301]
-RewriteRule ^index\.html$ https://pflegehilfe-mg.de/de/ [L,R=301]
-RewriteRule ^(leistungen|ueber-mich|kontakt|impressum|datenschutz)/?$ https://pflegehilfe-mg.de/de/$1/ [L,R=301]
-RewriteRule ^tuerkische-betreuung/?$ https://pflegehilfe-mg.de/tr/ [L,R=301]
+# Komprimierung (gzip)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml text/xml text/plain
+</IfModule>
+
+# Browser-Cache. CSS/JS haben ?v=N im Link, daher lange Laufzeit; HTML immer frisch.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
